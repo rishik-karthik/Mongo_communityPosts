@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Chat</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="page-container">
+        <header class="header">
+            <h1 class="header-title">Edit Message</h1>
+            <a href="/chats" class="back-link">← Back to Chats</a>
+        </header>
+
+        <div class="form-container">
+            <div class="form-card">
+                <div class="form-header">
+                    <div class="chat-info">
+                        <span class="info-label">Message ID:</span>
+                        <span class="info-value"><%= chat.id %></span>
+                    </div>
+                    <div class="user-flow">
+                        <span class="user-badge from-badge"><%= chat.from %></span>
+                        <span class="arrow">→</span>
+                        <span class="user-badge to-badge"><%= chat.to %></span>
+                    </div>
+                </div>
+
+                <form action="/chats/<%= chat.id %>?_method=PUT" method="post" class="edit-form">
+                    <div class="form-group">
+                        <label for="msg" class="form-label">Edit Message</label>
+                        <textarea 
+                            name="msg" 
+                            id="msg" 
+                            class="form-textarea"
+                            rows="6"
+                            required
+                            autofocus
+                        ><%= chat.msg %></textarea>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <a href="/chats" class="btn btn-secondary">Cancel</a>
+                        <button type="submit" class="btn btn-primary">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

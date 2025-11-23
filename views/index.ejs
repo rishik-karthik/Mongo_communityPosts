@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chats</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+    <header class="header">
+        <h1 class="header-title">All Chats</h1>
+        <form method="get" action="/chats/new" class="new-chat-form">
+            <button type="submit" class="new-chat-btn">+ New Chat</button>
+        </form>
+    </header>
+
+    <!-- Popup Modal -->
+    <div id="popupModal" class="popup-overlay">
+        <div class="popup-content">
+            <div class="popup-header">
+                <h3>Delete Message?</h3>
+            </div>
+            <div class="popup-body">
+                <p>Are you sure you want to delete this message? This action cannot be undone.</p>
+            </div>
+            <div class="popup-footer">
+                <button class="popup-btn cancel-btn" onclick="closePopup()">Cancel</button>
+                <form id="deleteForm" method="post" style="display: inline;">
+                    <input type="hidden" name="_method" value="DELETE">
+                    <button type="submit" class="popup-btn delete-btn">Delete</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <section class="chats-container">
+        <% if (chats && chats.length > 0) { %>
+            <% chats.forEach(chat => { %>
+                <div class="chat-card">
+                    <div class="chat-header">
+                        <div class="chat-user-info">
+                            <span class="user-badge from-badge"><%= chat.from %></span>
+                            <span class="arrow">→</span>
+                            <span class="user-badge to-badge"><%= chat.to %></span>
+                        </div>
+                        <div class="chat-time">
+                            <span class="time-icon">🕐</span>
+                            <span><%= chat.date.toString().split(" ")[4] %></span>
+                            <span class="date-text"><%= chat.date.toString().split(" ").slice(0, 4).join(" ") %></span>
+                        </div>
+                    </div>
+                    <div class="chat-body">
+                        <p class="chat-message"><%= chat.msg %></p>
+                    </div>
+                    <div class="chat-footer">
+                        <form method="get" action="/chats/<%= chat.id %>/edit" class="action-form">
+                            <button type="submit" class="action-btn edit-btn">✏️ Edit</button>
+                        </form>
+                        <button class="action-btn delete-btn" onclick="openPopup('<%= chat.id %>')">🗑️ Delete</button>
+                    </div>
+                </div>
+            <% }) %>
+        <% } else { %>
+            <div class="empty-state">
+                <p>No chats yet. Create your first chat!</p>
+            </div>
+        <% } %>
+    </section>
+
+    <script>
+        function openPopup(chatId) {
+            const modal = document.getElementById('popupModal');
+            const deleteForm = document.getElementById('deleteForm');
+            deleteForm.action = `/chats/${chatId}?_method=DELETE`;
+            modal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closePopup() {
+            const modal = document.getElementById('popupModal');
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close popup when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('popupModal');
+            if (event.target === modal) {
+                closePopup();
+            }
+        }
+
+        // Close popup with Escape key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closePopup();
+            }
+        });
+    </script>
+</body>
+
+</html>
